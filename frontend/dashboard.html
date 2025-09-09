@@ -31,12 +31,18 @@
   <div class="d-flex gap-4">
     <a href="#" onclick="showSection('tasksSection')" class="text-primary fw-semibold">Tasks</a>
     <a href="#" onclick="showSection('projectsSection')" class="text-primary fw-semibold">Projects</a>
+    <a href="#" onclick="showSection('usersSection')" class="text-primary fw-semibold">Users</a>
     <a href="#" onclick="showSection('chatSection')" class="text-primary fw-semibold">Chat</a>
   </div>
 
   <!-- Only visible to Admin -->
 <div class="admin-only">
-  <button class="btn btn-danger">⚙️ Manage Users</button>
+  <button class="btn btn-danger" onclick="showSection('usersSection')">⚙️ Manage Users</button>
+</div>
+
+<!-- Logout button -->
+<div>
+  <button class="btn btn-outline-secondary" onclick="logout()">🚪 Logout</button>
 </div>
 
 
@@ -125,6 +131,35 @@
   <div class="row" id="projectList"></div>
 </section>
 
+<!-- Users Section -->
+<section id="usersSection" class="section" style="display: none;">
+  <h3 class="mb-3">👥 User Management</h3>
+  
+  <!-- User Creation Form (Admin Only) -->
+  <div class="admin-only">
+    <form id="userForm" class="row g-3 mb-4">
+      <div class="col-md-4">
+        <input type="text" id="userName" class="form-control rounded-pill" placeholder="Full Name" required />
+      </div>
+      <div class="col-md-4">
+        <input type="email" id="userEmail" class="form-control rounded-pill" placeholder="Email" required />
+      </div>
+      <div class="col-md-2">
+        <select id="userRole" class="form-select rounded-pill" required>
+          <option value="member">Member</option>
+          <option value="manager">Manager</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-success w-100 rounded-pill">Add User</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="row" id="userList"></div>
+</section>
+
 
     <!-- Team Chat -->
     <!-- Chat Section -->
@@ -143,6 +178,7 @@
   </div>
 </div>
 
+<script src="api.js"></script>
 <script src="script.js"></script>
 
  <!-- for message section  -->

@@ -9,4 +9,4 @@ const TaskSchema = new mongoose.Schema({
   user_created: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
 });
 
-module.exports = mongoose.model('Task', TaskSchema);
+module.exports = mongoose.models.Task || mongoose.model('Task', TaskSchema);

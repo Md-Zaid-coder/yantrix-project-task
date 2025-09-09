@@ -7,7 +7,7 @@ const cors = require("cors");
 const http = require("http");  // ✅ you forgot this
 const socketIo = require("socket.io");
 
-// const SECRET_KEY = "supersecretkey";
+const SECRET_KEY = process.env.SECRET_KEY || "supersecretkey";
 
 const app = express();
 const server = http.createServer(app);  // ✅ create http server
@@ -20,18 +20,20 @@ const io = socketIo(server, {
 
 // Connect to MongoDB
 mongoose
-  .connect("mongodb+srv://mdzaid822503:mdzaid82404@cluster0.o874ysk.mongodb.net/yantrix?retryWrites=true&w=majority", {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
+  .connect(process.env.MONGODB_URI || "mongodb+srv://mdzaid822503:mdzaid82404@cluster0.o874ysk.mongodb.net/yantrix?retryWrites=true&w=majority")
   .then(() => console.log("✅ MongoDB connected"))
   .catch((err) => console.error("MongoDB connection error:", err));
 
 // Load User model
-const User = require("./models/User");
+const User = require("./Models/User");
 
 app.use(cors());
 app.use(express.json());
+
+// Health check endpoint
+app.get('/health', (req, res) => {
+  res.json({ status: 'OK', message: 'Server is running', timestamp: new Date().toISOString() });
+});
 
 // task
 app.use("/api/tasks",require("./routes/task"))
@@ -93,7 +95,7 @@ io.on("connection", (socket) => {
 });
 
 // ✅ Start the server using server.listen, not app.listen
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
   console.log(`✅ Server running at http://localhost:${PORT}`);
 });
